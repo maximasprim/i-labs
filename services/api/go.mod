@@ -1,9 +1,9 @@
 module github.com/primus-solutions/api
 
-go 1.22
+go 1.24
 
 require (
-	github.com/go-chi/chi/v5 v5.1.0
+	github.com/go-chi/chi/v5 v5.5.0
 	github.com/lib/pq v1.12.3
 )
 
