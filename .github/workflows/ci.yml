@@ -43,7 +43,7 @@ jobs:
     defaults: { run: { working-directory: services/ai } }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - run: pytest -q
@@ -53,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: pip install pyyaml
       - name: Compose file matches what the code reads, and no service gets secrets it does not use
@@ -93,7 +93,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with: { go-version: stable }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: pip install -r services/ai/requirements.txt pyyaml jsonschema openapi-spec-validator
       - name: API contract test
@@ -118,7 +118,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with: { go-version: stable }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: "apps/web/package-lock.json\ne2e/package-lock.json" }
@@ -152,7 +152,7 @@ jobs:
       - name: Website (production dependencies)
         run: npm ci && npm audit --omit=dev --audit-level=high
         working-directory: apps/web
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - name: AI service
         run: pip install pip-audit && pip-audit -r services/ai/requirements.txt
