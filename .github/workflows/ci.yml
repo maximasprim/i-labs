@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: apps/web } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: apps/web/package-lock.json }
       - run: npm ci
@@ -26,7 +26,7 @@ jobs:
       PGPASSWORD: pw
       TEST_DATABASE_URL: postgres://postgres:pw@localhost:5432/primus_test?sslmode=disable
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v5
         with: { go-version: stable }
       - name: Prepare database (Supabase auth stand-in, migrations, RLS checks)
@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: services/ai } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
@@ -52,7 +52,7 @@ jobs:
   infra:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pyyaml
@@ -70,7 +70,7 @@ jobs:
     env:
       PGPASSWORD: pw
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: PostgreSQL 16 client tools (pg_dump must not be older than the server)
         run: sudo apt-get update && sudo apt-get install -y postgresql-client-16
       - name: Migration script
@@ -90,7 +90,7 @@ jobs:
     env:
       PGPASSWORD: pw
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v5
         with: { go-version: stable }
       - uses: actions/setup-python@v5
@@ -115,7 +115,7 @@ jobs:
     env:
       PGPASSWORD: pw
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v5
         with: { go-version: stable }
       - uses: actions/setup-python@v5
@@ -146,7 +146,7 @@ jobs:
     # (Tools used only while developing, such as the test runner, are reported by `npm audit` but do not block: see docs/security.md.)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: apps/web/package-lock.json }
       - name: Website (production dependencies)
@@ -171,7 +171,7 @@ jobs:
       matrix:
         image: [web, api, ai]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build
         run: |
           case "${{ matrix.image }}" in
