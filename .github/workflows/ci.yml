@@ -1,0 +1,187 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+  api:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: services/api } }
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: pw, POSTGRES_DB: primus_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    env:
+      PGPASSWORD: pw
+      TEST_DATABASE_URL: postgres://postgres:pw@localhost:5432/primus_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable }
+      - name: Prepare database (Supabase auth stand-in, migrations, RLS checks)
+        working-directory: .
+        run: |
+          psql -h localhost -U postgres primus_test -f database/tests/supabase_stub.sql
+          for f in database/migrations/*.sql; do psql -h localhost -U postgres primus_test -v ON_ERROR_STOP=1 -f "$f"; done
+          psql -h localhost -U postgres primus_test -f database/tests/rls_check.sql
+      - run: go mod tidy
+      - run: go vet ./...
+      - run: go test ./...
+  ai:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: services/ai } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+  # Added with the deployment and backup tooling. These two jobs have not been run on GitHub Actions yet (they were
+  # run on a local machine with the same commands), so check their first run.
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - name: Compose file matches what the code reads, and no service gets secrets it does not use
+        run: python3 infra/check_compose.py
+  database-scripts:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: pw }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    env:
+      PGPASSWORD: pw
+    steps:
+      - uses: actions/checkout@v4
+      - name: PostgreSQL 16 client tools (pg_dump must not be older than the server)
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client-16
+      - name: Migration script
+        run: bash database/tests/migrate_test.sh
+      - name: Backup and restore drill scripts
+        run: bash database/tests/backup_test.sh
+  api-contract:
+    # Checks docs/openapi.yaml against the running API. Added with the OpenAPI documentation and not yet run on GitHub Actions.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: pw }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    env:
+      PGPASSWORD: pw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r services/ai/requirements.txt pyyaml jsonschema openapi-spec-validator
+      - name: API contract test
+        run: bash e2e/scripts/run-contract.sh
+
+  browser-tests:
+    # The whole platform under a real browser: starts a throwaway database, the Go API, the AI service (no key, so its fallback)
+    # and the production build of the website, then runs every Playwright test on desktop and phone viewports (docs/testing.md).
+    # The same command was run to completion in the development sandbox; this job itself has not yet run on GitHub Actions.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: pw }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    env:
+      PGPASSWORD: pw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: "apps/web/package-lock.json\ne2e/package-lock.json" }
+      - run: pip install -r services/ai/requirements.txt
+      - run: npm ci
+        working-directory: apps/web
+      - run: npm ci
+        working-directory: e2e
+      - run: npx playwright install --with-deps chromium
+        working-directory: e2e
+      - name: Browser tests
+        run: bash e2e/scripts/run-local.sh
+      - name: Keep the report when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+          retention-days: 7
+
+  security:
+    # Known-vulnerability checks on what is actually shipped. Production dependencies must be clean at "high" or worse.
+    # (Tools used only while developing, such as the test runner, are reported by `npm audit` but do not block: see docs/security.md.)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - name: Website (production dependencies)
+        run: npm ci && npm audit --omit=dev --audit-level=high
+        working-directory: apps/web
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: AI service
+        run: pip install pip-audit && pip-audit -r services/ai/requirements.txt
+      - uses: actions/setup-go@v5
+        with: { go-version: stable }
+      - name: Go API (dependencies and the standard library actually used)
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+        working-directory: services/api
+
+  container-scan:
+    # Builds each image and scans it (operating system packages and libraries) for HIGH and CRITICAL findings that have a fix.
+    # Written from the Trivy action's documentation and not yet run on GitHub Actions.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [web, api, ai]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          case "${{ matrix.image }}" in
+            web) docker build -t scan-web apps/web ;;
+            api) docker build -t scan-api services/api ;;
+            ai)  docker build -t scan-ai services/ai ;;
+          esac
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: scan-${{ matrix.image }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"

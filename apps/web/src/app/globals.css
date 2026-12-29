@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour themes. Dark is the default; the light values apply when the visitor chose light (data-theme="light" on <html>, set by the
+   small script in the root layout) or, with no choice made, when their system prefers light. The two light blocks must stay identical:
+   a test checks that, and checks the text contrast of every theme. */
+:root {
+  --c-ink: 7 13 31; --c-navy: 12 23 54; --c-edge: 27 42 85; --c-signal: 45 212 240; --c-volt: 123 97 255; --c-mist: 230 236 250; --c-white: 255 255 255;
+  --c-danger: 252 165 165; --c-success: 110 231 183; --c-warn: 252 211 77;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --c-ink: 245 247 252; --c-navy: 255 255 255; --c-edge: 176 188 214; --c-signal: 3 105 161; --c-volt: 91 63 224; --c-mist: 12 23 54; --c-white: 12 23 54;
+  --c-danger: 185 28 28; --c-success: 4 120 87; --c-warn: 180 83 9;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --c-ink: 245 247 252; --c-navy: 255 255 255; --c-edge: 176 188 214; --c-signal: 3 105 161; --c-volt: 91 63 224; --c-mist: 12 23 54; --c-white: 12 23 54;
+    --c-danger: 185 28 28; --c-success: 4 120 87; --c-warn: 180 83 9;
+    color-scheme: light;
+  }
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-ink text-mist font-body antialiased; }
+:focus-visible { outline: 2px solid rgb(var(--c-signal)); outline-offset: 3px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+@keyframes pulse-node { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+.node-live { animation: pulse-node 3.2s ease-in-out infinite; }
+
+/* Hero: traffic through the system */
+.edge-flow { animation: edge-flow 6s linear infinite; }
+@keyframes edge-flow { to { stroke-dashoffset: -100 } }
+.core-ring { transform-box: fill-box; transform-origin: center; animation: core-ring 3s ease-out infinite; }
+@keyframes core-ring { from { transform: scale(1); opacity: .8 } to { transform: scale(1.9); opacity: 0 } }
+.blueprint { background-image: linear-gradient(rgb(var(--c-signal) / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--c-signal) / .07) 1px, transparent 1px); background-size: 32px 32px; }
+/* The delivery process is a real sequence: its line draws as you reach it (where the browser supports that). */
+.step-line { height: 2px; background: rgb(var(--c-signal)); transform-origin: left; }
+@supports (animation-timeline: view()) { .step-line { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; } }
+@keyframes draw { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@media (prefers-reduced-motion: reduce) { .packet, .core-ring { display: none } .step-line { animation: none } }

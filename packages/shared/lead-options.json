@@ -1,0 +1,16 @@
+{
+  "_comment": "The DEFAULT budget and timeline choices. Staff can replace them under Settings in the admin area (stored in the database); these are used until they do, and whenever the API is unreachable. The web config, the Go API defaults and the AI service defaults must all hold exactly these labels. Tests in each fail if they drift.",
+  "budgetRanges": [
+    "Under $5,000",
+    "$5,000 to $15,000",
+    "$15,000 to $50,000",
+    "$50,000 and above",
+    "Not sure yet"
+  ],
+  "timelines": [
+    "As soon as possible",
+    "1 to 3 months",
+    "3 to 6 months",
+    "Flexible"
+  ]
+}

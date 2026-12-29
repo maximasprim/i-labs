@@ -1,0 +1,17 @@
+{
+  "name": "primus-e2e",
+  "private": true,
+  "description": "Real-browser end-to-end and accessibility tests for the PriMus Solutions platform. Kept separate so it never touches the web app's dependencies.",
+  "scripts": {
+    "test": "playwright test",
+    "test:desktop": "playwright test --project=desktop",
+    "test:mobile": "playwright test --project=mobile",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "20.17.10",
+    "typescript": "5.7.2"
+  }
+}

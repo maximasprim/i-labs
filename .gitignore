@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+.env.*
+!.env.example
+__pycache__
+*.pyc
+.venv
+bin
+e2e/test-results
+e2e/playwright-report

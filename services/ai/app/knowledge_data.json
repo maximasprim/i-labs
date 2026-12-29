@@ -1,0 +1,559 @@
+{
+  "services": [
+    {
+      "slug": "web-development",
+      "title": "Web Design & Development",
+      "summary": "Websites, web apps and portals built to convert and to last.",
+      "items": [
+        "Corporate websites",
+        "E-commerce platforms",
+        "Web applications",
+        "Progressive web apps",
+        "Customer and partner portals",
+        "Landing pages"
+      ],
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "slug": "custom-software",
+      "title": "Custom Software Engineering",
+      "summary": "Bespoke business software, SaaS platforms and integrations.",
+      "items": [
+        "Bespoke business applications",
+        "SaaS platform development",
+        "CRM and ERP solutions",
+        "Workflow automation",
+        "Enterprise applications",
+        "API design and integrations"
+      ],
+      "tech": [
+        "Go",
+        "Python",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "slug": "ai-ml",
+      "title": "Artificial Intelligence & Machine Learning",
+      "summary": "Practical AI: assistants, document intelligence and automation, deployed responsibly.",
+      "items": [
+        "AI assistants and chatbots",
+        "LLM integrations",
+        "Retrieval-augmented generation",
+        "Document intelligence",
+        "AI agents and automation",
+        "Predictive analytics",
+        "Evaluation and monitoring"
+      ],
+      "tech": [
+        "LLM APIs",
+        "Embeddings",
+        "Vector search",
+        "FastAPI"
+      ]
+    },
+    {
+      "slug": "system-architecture",
+      "title": "System Engineering & Architecture",
+      "summary": "Backends and architecture that stay reliable as you grow.",
+      "items": [
+        "Backend engineering",
+        "Microservices and modular monoliths",
+        "Distributed systems",
+        "Database design",
+        "System integrations",
+        "Performance engineering",
+        "Architecture reviews"
+      ],
+      "tech": [
+        "Go",
+        "PostgreSQL",
+        "Redis"
+      ]
+    },
+    {
+      "slug": "cybersecurity",
+      "title": "Cybersecurity & Information Security",
+      "summary": "Authorized, defensive security for your applications and data.",
+      "items": [
+        "Security assessments",
+        "Secure application development",
+        "Vulnerability management",
+        "Identity and access management",
+        "Security hardening",
+        "Backup and data protection",
+        "Incident preparedness and awareness training"
+      ],
+      "tech": [
+        "Secure SDLC",
+        "IAM",
+        "Hardening"
+      ]
+    },
+    {
+      "slug": "cloud-devops",
+      "title": "Cloud Computing & DevOps",
+      "summary": "Repeatable deployments, observability and recovery.",
+      "items": [
+        "Cloud architecture",
+        "CI/CD pipelines",
+        "Docker environments",
+        "Infrastructure as code",
+        "Monitoring and observability",
+        "Cost optimization",
+        "Disaster recovery"
+      ],
+      "tech": [
+        "Docker",
+        "Linux",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "slug": "mobile-apps",
+      "title": "Mobile Application Development",
+      "summary": "Android, iOS and cross-platform apps backed by solid APIs.",
+      "items": [
+        "Android and iOS apps",
+        "Cross-platform apps",
+        "API-driven platforms",
+        "Payment and notification integrations",
+        "Mobile-first business solutions"
+      ],
+      "tech": [
+        "React Native",
+        "REST APIs"
+      ]
+    },
+    {
+      "slug": "data-analytics",
+      "title": "Data Engineering & Analytics",
+      "summary": "Clean pipelines and dashboards you can trust.",
+      "items": [
+        "Data pipelines",
+        "Database engineering",
+        "Business intelligence",
+        "Reporting dashboards",
+        "Data integration",
+        "Data quality and governance"
+      ],
+      "tech": [
+        "PostgreSQL",
+        "Supabase",
+        "Pipelines"
+      ]
+    },
+    {
+      "slug": "ui-ux",
+      "title": "UI/UX & Product Design",
+      "summary": "Research-led design from first sketch to design system.",
+      "items": [
+        "User research",
+        "Wireframing and prototyping",
+        "Design systems",
+        "Interface design",
+        "Usability improvements",
+        "Product discovery"
+      ],
+      "tech": [
+        "Design systems",
+        "Prototyping"
+      ]
+    },
+    {
+      "slug": "it-consulting",
+      "title": "IT Consulting & Digital Transformation",
+      "summary": "Strategy, audits and roadmaps before you commit to a build.",
+      "items": [
+        "Technology strategy",
+        "Process modernization",
+        "Feasibility studies",
+        "Legacy modernization",
+        "Technology audits",
+        "Roadmaps and implementation planning"
+      ],
+      "tech": [
+        "Architecture review",
+        "Roadmapping"
+      ]
+    },
+    {
+      "slug": "training",
+      "title": "AI & Software Training",
+      "summary": "Upskill your team in AI, engineering and security awareness.",
+      "items": [
+        "Corporate AI adoption",
+        "Software development training",
+        "Engineering workshops",
+        "Developer productivity with AI",
+        "Cybersecurity awareness",
+        "Technical upskilling"
+      ],
+      "tech": [
+        "Workshops",
+        "Curriculum design"
+      ]
+    },
+    {
+      "slug": "maintenance",
+      "title": "Software Maintenance & Support",
+      "summary": "Keep what you have running, secure and improving.",
+      "items": [
+        "Ongoing maintenance",
+        "Bug fixes",
+        "Feature development",
+        "Performance optimization",
+        "Security updates",
+        "Managed technical support"
+      ],
+      "tech": [
+        "Monitoring",
+        "CI/CD"
+      ]
+    }
+  ],
+  "industries": [
+    {
+      "slug": "agriculture",
+      "name": "Agriculture and agritech",
+      "note": "Traceability, field data capture and supplier portals.",
+      "needs": [
+        "Capturing field and harvest data reliably, even with weak connectivity",
+        "Traceability from farm to buyer",
+        "Supplier and cooperative portals",
+        "Weather and yield analytics"
+      ],
+      "services": [
+        "mobile-apps",
+        "data-analytics",
+        "custom-software"
+      ]
+    },
+    {
+      "slug": "fintech",
+      "name": "Financial services and fintech",
+      "note": "Secure transaction workflows, reporting and integrations.",
+      "needs": [
+        "Secure onboarding and identity checks",
+        "Payment and mobile money integrations",
+        "Audit-ready reporting",
+        "Strong access control and data protection"
+      ],
+      "services": [
+        "custom-software",
+        "cybersecurity",
+        "system-architecture"
+      ]
+    },
+    {
+      "slug": "healthcare",
+      "name": "Healthcare and health technology",
+      "note": "Records workflows, scheduling and privacy-first data handling.",
+      "needs": [
+        "Appointment and patient flow management",
+        "Careful handling of sensitive records",
+        "Integrations between clinical and admin systems",
+        "Reporting for managers and funders"
+      ],
+      "services": [
+        "custom-software",
+        "cybersecurity",
+        "data-analytics"
+      ]
+    },
+    {
+      "slug": "education",
+      "name": "Education and edtech",
+      "note": "Learning platforms, registration and progress tracking.",
+      "needs": [
+        "Registration and fee workflows",
+        "Learning content delivery",
+        "Progress and attendance tracking",
+        "Parent and student portals"
+      ],
+      "services": [
+        "web-development",
+        "custom-software",
+        "training"
+      ]
+    },
+    {
+      "slug": "retail",
+      "name": "Retail and e-commerce",
+      "note": "Storefronts, inventory sync and payment integrations.",
+      "needs": [
+        "Fast, conversion-focused storefronts",
+        "Inventory and order synchronization",
+        "Payment and delivery integrations",
+        "Sales and customer reporting"
+      ],
+      "services": [
+        "web-development",
+        "custom-software",
+        "data-analytics"
+      ]
+    },
+    {
+      "slug": "logistics",
+      "name": "Logistics and supply chain",
+      "note": "Tracking, dispatch tools and operational dashboards.",
+      "needs": [
+        "Shipment and fleet tracking",
+        "Dispatch and route workflows",
+        "Partner and customer visibility",
+        "Operational dashboards"
+      ],
+      "services": [
+        "custom-software",
+        "mobile-apps",
+        "data-analytics"
+      ]
+    },
+    {
+      "slug": "hospitality",
+      "name": "Travel and hospitality",
+      "note": "Booking systems, guest messaging and channel integrations.",
+      "needs": [
+        "Direct booking experiences",
+        "Channel and calendar synchronization",
+        "Guest communication workflows",
+        "Occupancy and revenue reporting"
+      ],
+      "services": [
+        "web-development",
+        "custom-software",
+        "ui-ux"
+      ]
+    },
+    {
+      "slug": "real-estate",
+      "name": "Real estate and property technology",
+      "note": "Listings, tenant portals and document workflows.",
+      "needs": [
+        "Property listing and search",
+        "Tenant and landlord portals",
+        "Lease and document workflows",
+        "Payment tracking and reminders"
+      ],
+      "services": [
+        "web-development",
+        "custom-software",
+        "data-analytics"
+      ]
+    },
+    {
+      "slug": "manufacturing",
+      "name": "Manufacturing and industrial technology",
+      "note": "Production reporting, maintenance logs and integrations.",
+      "needs": [
+        "Production and quality reporting",
+        "Maintenance scheduling and logs",
+        "Integrations with equipment and ERP systems",
+        "Operational dashboards"
+      ],
+      "services": [
+        "custom-software",
+        "data-analytics",
+        "system-architecture"
+      ]
+    },
+    {
+      "slug": "professional-services",
+      "name": "Professional services",
+      "note": "Client portals, case tracking and automation of routine work.",
+      "needs": [
+        "Client portals for documents and updates",
+        "Case and engagement tracking",
+        "Automating repetitive admin work",
+        "Secure document handling"
+      ],
+      "services": [
+        "custom-software",
+        "ai-ml",
+        "cybersecurity"
+      ]
+    },
+    {
+      "slug": "ngo",
+      "name": "NGOs and development organizations",
+      "note": "Program data collection, reporting and donor dashboards.",
+      "needs": [
+        "Data collection across programs and field teams",
+        "Donor and impact reporting",
+        "Beneficiary management with strong privacy",
+        "Low-cost, maintainable tooling"
+      ],
+      "services": [
+        "mobile-apps",
+        "data-analytics",
+        "custom-software"
+      ]
+    },
+    {
+      "slug": "government",
+      "name": "Government and public sector",
+      "note": "Citizen-facing services, records modernization and secure access.",
+      "needs": [
+        "Digitizing records and approval workflows",
+        "Citizen-facing service portals",
+        "Identity and access control",
+        "Security assessments and continuity planning"
+      ],
+      "services": [
+        "it-consulting",
+        "cybersecurity",
+        "system-architecture"
+      ]
+    }
+  ],
+  "builder": {
+    "categories": [
+      {
+        "id": "website",
+        "label": "Website or web application",
+        "service": "web-development",
+        "features": [
+          "User accounts and login",
+          "Admin dashboard",
+          "Online payments",
+          "Content management",
+          "Search and filtering",
+          "Multiple languages",
+          "Booking or scheduling",
+          "Email or SMS notifications",
+          "Reporting and analytics",
+          "File uploads and document storage"
+        ]
+      },
+      {
+        "id": "saas",
+        "label": "SaaS product",
+        "service": "custom-software",
+        "features": [
+          "Multi-tenant organizations",
+          "Subscription plans and billing",
+          "Roles and permissions",
+          "Admin dashboard",
+          "Usage analytics",
+          "Public API",
+          "Audit logs",
+          "Guided onboarding"
+        ]
+      },
+      {
+        "id": "automation",
+        "label": "Business automation",
+        "service": "custom-software",
+        "features": [
+          "Approval workflows",
+          "Document processing",
+          "Scheduled reports",
+          "Reminders and notifications",
+          "Data sync between systems",
+          "Process status dashboard"
+        ]
+      },
+      {
+        "id": "ai",
+        "label": "AI-powered solution",
+        "service": "ai-ml",
+        "features": [
+          "Chat assistant",
+          "Search over your documents",
+          "Data extraction from documents",
+          "Recommendations or predictions",
+          "Human review of AI output",
+          "Quality and usage monitoring"
+        ]
+      },
+      {
+        "id": "mobile",
+        "label": "Mobile app",
+        "service": "mobile-apps",
+        "features": [
+          "Account login",
+          "Push notifications",
+          "Offline mode",
+          "Camera or scanning",
+          "Location features",
+          "In-app payments"
+        ]
+      },
+      {
+        "id": "store",
+        "label": "Online store",
+        "service": "web-development",
+        "features": [
+          "Product catalogue",
+          "Cart and checkout",
+          "Inventory management",
+          "Order tracking",
+          "Discounts and coupons",
+          "Customer accounts"
+        ]
+      },
+      {
+        "id": "portal",
+        "label": "Customer or partner portal",
+        "service": "custom-software",
+        "features": [
+          "Secure login",
+          "Document sharing",
+          "Status tracking",
+          "Messaging or requests",
+          "Invoices and payments",
+          "Admin management"
+        ]
+      },
+      {
+        "id": "security",
+        "label": "Security or modernization",
+        "service": "cybersecurity",
+        "features": [
+          "Security assessment",
+          "Access control review",
+          "Backup and recovery plan",
+          "Staff awareness training",
+          "Legacy system review",
+          "Cloud migration planning"
+        ]
+      }
+    ],
+    "platforms": [
+      "Web",
+      "Android",
+      "iOS",
+      "Desktop",
+      "WhatsApp or chat channel",
+      "API only"
+    ],
+    "integrations": [
+      "Mobile money or card payments",
+      "Email or SMS provider",
+      "WhatsApp Business",
+      "Accounting or ERP system",
+      "Maps and location",
+      "Other third-party APIs",
+      "AI or language model features",
+      "Single sign-on or identity provider"
+    ],
+    "timelines": [
+      "As soon as possible",
+      "1 to 3 months",
+      "3 to 6 months",
+      "Flexible"
+    ],
+    "budgetRanges": [
+      "Under $5,000",
+      "$5,000 to $15,000",
+      "$15,000 to $50,000",
+      "$50,000 and above",
+      "Not sure yet"
+    ]
+  }
+}

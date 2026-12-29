@@ -1,0 +1,6 @@
+name: primus-local
+include:
+  - path:
+      - infra/docker-compose.local.yml
+      - infra/docker-compose.watch.yml
+    project_directory: infra

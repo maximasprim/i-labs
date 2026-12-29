@@ -1,0 +1,26 @@
+services:
+  api:
+    develop:
+      watch:
+        - action: rebuild
+          path: ../services/api
+  ai:
+    develop:
+      watch:
+        - action: rebuild
+          path: ../services/ai
+  web:
+    image: primus-web-dev
+    build:
+      context: ../apps/web
+      dockerfile: ../../infra/web.dev.Dockerfile
+    command: npx next dev --turbopack
+    volumes: !override ["next:/app/.next"]
+    develop:
+      watch:
+        - action: sync
+          path: ../apps/web
+          target: /app
+          ignore: [node_modules/, .next/]
+        - action: rebuild
+          path: ../apps/web/package-lock.json
