@@ -27,7 +27,7 @@ jobs:
       TEST_DATABASE_URL: postgres://postgres:pw@localhost:5432/primus_test?sslmode=disable
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with: { go-version: stable }
       - name: Prepare database (Supabase auth stand-in, migrations, RLS checks)
         working-directory: .
@@ -91,7 +91,7 @@ jobs:
       PGPASSWORD: pw
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with: { go-version: stable }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
@@ -116,7 +116,7 @@ jobs:
       PGPASSWORD: pw
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with: { go-version: stable }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
@@ -156,7 +156,7 @@ jobs:
         with: { python-version: "3.12" }
       - name: AI service
         run: pip install pip-audit && pip-audit -r services/ai/requirements.txt
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with: { go-version: stable }
       - name: Go API (dependencies and the standard library actually used)
         run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
