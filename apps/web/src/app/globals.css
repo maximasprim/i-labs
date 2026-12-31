@@ -44,3 +44,16 @@ body { @apply bg-ink text-mist font-body antialiased; }
 @supports (animation-timeline: view()) { .step-line { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; } }
 @keyframes draw { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 @media (prefers-reduced-motion: reduce) { .packet, .core-ring { display: none } .step-line { animation: none } }
+
+/* Home hero over video: always the dark colours, so text stays readable in the light theme too. */
+.on-video { --c-ink: 7 13 31; --c-navy: 12 23 54; --c-edge: 27 42 85; --c-signal: 45 212 240; --c-mist: 230 236 250; --c-white: 255 255 255; color-scheme: dark; }
+.hero-backdrop { background: radial-gradient(60% 55% at 20% 30%, rgb(45 212 240 / .35), transparent 70%), radial-gradient(55% 60% at 80% 65%, rgb(123 97 255 / .4), transparent 70%), #070d1f; background-size: 140% 140%; animation: hero-drift 18s ease-in-out infinite alternate; }
+@keyframes hero-drift { from { background-position: 0% 0% } to { background-position: 100% 100% } }
+.hero-scrim { background: linear-gradient(to bottom, rgb(7 13 31 / .7), rgb(7 13 31 / .45) 45%, rgb(7 13 31 / .8)); }
+@media (prefers-reduced-motion: reduce) { .hero-backdrop { animation: none } }
+/* Hero backdrop network */
+.net-glow { filter: drop-shadow(0 0 14px rgb(var(--c-signal) / .85)); }
+.net-node { cursor: pointer; } .net-node:hover circle, .net-node:focus-visible circle { stroke: #fff; }
+.core-orbit { animation: core-orbit 7s linear infinite; }
+@keyframes core-orbit { to { transform: rotate(360deg) } }
+.hero-words { text-shadow: 0 2px 8px rgb(7 13 31), 0 0 28px rgb(7 13 31); }

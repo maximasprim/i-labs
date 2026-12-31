@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { SystemGraph } from "@/components/SystemGraph";
+import { HeroVideo } from "@/components/HeroVideo";
+import { HeroNetwork } from "@/components/HeroNetwork";
 import { SolutionsExplorer } from "@/components/SolutionsExplorer";
 import { processSteps } from "@/data/process";
 import { getServices, getTechnologyGroups } from "@/lib/siteContent";
@@ -16,6 +17,12 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+const heroCards = [
+  { title: "AI and automation", text: "Assistants, document intelligence and workflows that take routine work off your team.", href: "/services", tall: false },
+  { title: "From idea to launch", text: "Discovery, design, build, deployment and support with one team.", href: "/#process", tall: true },
+  { title: "Secure by design", text: "Defensive security built into how systems are planned and run.", href: "/services", tall: false },
+];
+
 export default async function Home() {
   const [services, techGroups, projectsRes, articlesRes] = await Promise.all([
     getServices(), getTechnologyGroups(), api<Project[]>("/projects", { pageSize: "3" }), api<Article[]>("/articles", { pageSize: "3" }),
@@ -29,16 +36,33 @@ export default async function Home() {
   const shown = featured.length > 0 ? featured : services; // if staff feature none, show them all rather than an empty grid
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
-        <div>
-          <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight md:text-5xl">{copy.heroTitle || "Engineering the future. One solution at a time."}</h1>
-          <p className="mt-5 max-w-lg text-lg text-mist/75">{copy.heroText || `From intelligent software and AI-powered systems to secure digital infrastructure, ${site.name} turns complex challenges into technology that works.`}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/start-a-project" data-track="hero" className="rounded-full bg-signal px-6 py-3 font-medium text-ink hover:bg-white">Start a project</Link>
-            <Link href="/#services" className="rounded-full border border-edge px-6 py-3 hover:border-signal">Explore our expertise</Link>
+      <section className="on-video relative isolate -mt-[3.8125rem] flex min-h-[100svh] flex-col overflow-hidden text-mist">
+        <HeroVideo />
+        <div className="pointer-events-none relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 pb-6 pt-24 text-center">
+          <div className="hero-words relative z-10 flex flex-col items-center">
+            <p className="rounded-full border border-white/30 bg-ink/60 px-4 py-1.5 text-sm backdrop-blur">Software, AI and digital transformation</p>
+            <h1 className="mt-5 text-balance font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">{copy.heroTitle || "Engineering the future. One solution at a time."}</h1>
+            <p className="mt-4 max-w-2xl text-lg text-white">{copy.heroText || `From intelligent software and AI-powered systems to secure digital infrastructure, ${site.name} turns complex challenges into technology that works.`}</p>
+          </div>
+          {/* The network sits behind the words and above the video, centred on this gap. Hidden on phones, where it cannot fit. */}
+          <div className="relative h-8 w-full md:h-44">
+            <div className="absolute left-1/2 top-1/2 hidden aspect-[1366/720] w-[100vw] max-w-[1366px] -translate-x-1/2 -translate-y-1/2 md:block"><HeroNetwork /></div>
+          </div>
+          <div className="pointer-events-auto relative z-10 flex flex-wrap justify-center gap-3">
+            <Link href="/start-a-project" data-track="hero" className="rounded-full bg-signal px-8 py-3.5 font-bold text-ink shadow-[0_0_32px_rgb(45_212_240/0.7)] hover:bg-white">Start a project</Link>
+            <Link href="/#services" className="rounded-full border-2 border-white/60 bg-ink/70 px-8 py-3 font-semibold text-white backdrop-blur hover:bg-white/15">Explore our expertise</Link>
           </div>
         </div>
-        <div className="aspect-[4/3] rounded-3xl border border-edge bg-navy/50 p-3 blueprint"><SystemGraph /></div>
+        <ul className="relative z-10 mx-auto grid w-full max-w-7xl gap-4 px-5 pb-8 md:grid-cols-[1fr_1.4fr_1fr] md:items-end">
+          {heroCards.map((c) => (
+            <li key={c.title}>
+              <Link href={c.href} className={`block rounded-2xl border border-white/20 bg-white/10 p-5 text-left backdrop-blur-md transition-colors hover:bg-white/20 ${c.tall ? "md:py-8" : ""}`}>
+                <span className="block font-display text-2xl text-white">{c.title}</span>
+                <span className="mt-2 block text-sm text-white/80">{c.text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <CapabilitiesStrip publishedSlugs={services.map((s) => s.slug)} />

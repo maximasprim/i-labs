@@ -4,6 +4,7 @@ import { services as defaultServices, type Service } from "@/data/services";
 import { industries as defaultIndustries, type Industry } from "@/data/industries";
 import { DesktopNav } from "./DesktopNav";
 import { ThemeToggle } from "./ThemeToggle";
+import { NavShell } from "./NavShell";
 
 // The mobile menu keeps one plain link per section (it has no room for panels); the desktop menu opens a panel for Services and Industries.
 const links = [
@@ -34,8 +35,8 @@ export function Nav({ services = defaultServices, industries = defaultIndustries
     { id: "industries", label: "Industries", allHref: "/industries", allLabel: "All industries", items: industries.map((i) => ({ href: `/industries/${i.slug}`, label: i.name })) },
   ];
   return (
-    <header className="sticky top-0 z-40 border-b border-edge/60 bg-ink/85 backdrop-blur">
-      <nav aria-label="Main" className="mx-auto flex max-w-8xl items-center justify-between gap-4 px-2 py-2">
+    <NavShell>
+      <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
         <Wordmark />
         <div className="flex items-center gap-5">
           <DesktopNav menus={menus} />
@@ -52,6 +53,6 @@ export function Nav({ services = defaultServices, industries = defaultIndustries
           </details>
         </div>
       </nav>
-    </header>
+    </NavShell>
   );
 }
