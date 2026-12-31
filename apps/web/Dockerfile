@@ -1,4 +1,4 @@
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 # Next.js bakes these into the site when it is BUILT, so they must be passed at build time (docker build --build-arg ...,
 # or the `args` in infra/docker-compose.yml). Setting them only when the container starts is too late: the site would
@@ -28,7 +28,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/.next/standalone ./
