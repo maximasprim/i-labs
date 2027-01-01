@@ -57,3 +57,14 @@ body { @apply bg-ink text-mist font-body antialiased; }
 .core-orbit { animation: core-orbit 7s linear infinite; }
 @keyframes core-orbit { to { transform: rotate(360deg) } }
 .hero-words { text-shadow: 0 2px 8px rgb(7 13 31), 0 0 28px rgb(7 13 31); }
+/* Staff dashboard motion. The reduced-motion rules above shorten these to nothing for visitors who ask. */
+.rise { animation: rise .5s ease-out backwards; }
+.grow-up { transform-origin: bottom; animation: grow-up .8s cubic-bezier(.2,.8,.2,1) backwards; }
+.grow-right { transform-origin: left; animation: grow-right 1s cubic-bezier(.2,.8,.2,1) .2s backwards; }
+@keyframes rise { from { opacity: 0; translate: 0 10px } }
+@keyframes grow-up { from { transform: scaleY(0) } }
+@keyframes grow-right { from { transform: scaleX(0) } }
+.draw { animation: draw .9s ease-out backwards; }
+.wipe { animation: wipe 1.2s ease-out backwards; }
+@keyframes draw { from { stroke-dasharray: 0 100 } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }

@@ -19,7 +19,7 @@ async function courses(): Promise<Course[]> {
 export default async function Academy() {
   const list = await courses();
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
+    <div className="mx-auto max-w-7xl px-5 py-16">
       <h1 className="font-display text-4xl font-semibold">Technology Academy</h1>
       <p className="mt-3 max-w-2xl text-mist/75">Software, AI and security training for teams and individuals.</p>
       <p className="mt-3 text-sm">Already have a place? <a className="underline" href="/portal/login?next=%2Fportal%2Flearning">Student sign in</a> or <a className="underline" href="/portal/signup?next=%2Fportal%2Flearning">create your account</a>.</p>

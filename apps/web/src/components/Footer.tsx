@@ -5,12 +5,15 @@ import { envCompany, socialLinks, type Company } from "@/lib/company";
 import { Wordmark } from "./Nav";
 import { CookiePreferences } from "./analytics/CookiePreferences";
 import { ConsultLink } from "./ConsultLink";
+import { FooterVideo } from "./FooterVideo";
 
 export function Footer({ services = defaultServices, company = envCompany }: { services?: Pick<Service, "slug" | "title">[]; company?: Company }) {
   const socials = socialLinks(company);
   return (
-    <footer className="border-t border-edge/60 bg-navy/40">
-      <div className="mx-auto grid max-w-8xl gap-10 px-2 py-8 md:grid-cols-3">
+    <footer className="on-video relative isolate overflow-hidden border-t border-edge/60 bg-ink text-mist">
+      <FooterVideo />
+      <div className="relative">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Wordmark />
           <p className="mt-4 max-w-xs text-sm text-mist/70">{site.tagline}</p>
@@ -32,18 +35,24 @@ export function Footer({ services = defaultServices, company = envCompany }: { s
         <div>
           <h2 className="font-display text-sm font-semibold">Company</h2>
           <ul className="mt-3 space-y-2 text-sm text-mist/70">
-            <li><Link className="hover:text-white" href="/start-a-project">Start a project</Link></li>
-            <li><Link className="hover:text-white" href="/project-builder">Project builder</Link></li>
-            <li><ConsultLink className="hover:text-white">Book a consultation</ConsultLink></li>
             <li><Link className="hover:text-white" href="/work">Our work</Link></li>
             <li><Link className="hover:text-white" href="/innovation-lab">Innovation Lab</Link></li>
-            <li><Link className="hover:text-white" href="/academy">Academy</Link></li>
             <li><Link className="hover:text-white" href="/insights">Insights</Link></li>
             <li><Link className="hover:text-white" href="/about">About</Link></li>
             <li><Link className="hover:text-white" href="/industries">Industries</Link></li>
             <li><Link className="hover:text-white" href="/contact">Contact</Link></li>
             {site.careers.enabled && <li><Link className="hover:text-white" href="/careers">Careers</Link></li>}
             <li><Link className="hover:text-white" href="/#process">How we work</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="font-display text-sm font-semibold">Get started</h2>
+          <ul className="mt-3 space-y-2 text-sm text-mist/70">
+            <li><Link className="hover:text-white" href="/start-a-project">Start a project</Link></li>
+            <li><Link className="hover:text-white" href="/project-builder">Project builder</Link></li>
+            <li><ConsultLink className="hover:text-white">Book a consultation</ConsultLink></li>
+            <li><Link className="hover:text-white" href="/academy">Academy</Link></li>
+            <li><Link className="hover:text-white" href="/portal/login">Client portal</Link></li>
           </ul>
         </div>
       </div>
@@ -55,7 +64,8 @@ export function Footer({ services = defaultServices, company = envCompany }: { s
           {site.analytics.enabled && <li><CookiePreferences /></li>}
         </ul>
       </nav>
-      <p className="px-5 py-5 text-center text-xs text-mist/60">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      <p className="px-5 py-1 text-center text-xs text-mist/40">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      </div>
     </footer>
   );
 }

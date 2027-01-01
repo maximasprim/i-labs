@@ -16,7 +16,7 @@ export function CapabilitiesStrip({ publishedSlugs }: { publishedSlugs: string[]
   const have = new Set(publishedSlugs);
   return (
     <section aria-labelledby="capabilities-heading" className="border-y border-edge/60 bg-navy/30">
-      <div className="mx-auto max-w-6xl px-5 py-8">
+      <div className="mx-auto max-w-7xl px-5 py-8">
         <h2 id="capabilities-heading" className="text-xs font-semibold uppercase tracking-widest text-mist/60">Areas of expertise</h2>
         <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-6">
           {areas.map((a) => (

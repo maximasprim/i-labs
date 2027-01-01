@@ -49,16 +49,16 @@ export default async function Home() {
             <div className="absolute left-1/2 top-1/2 hidden aspect-[1366/720] w-[100vw] max-w-[1366px] -translate-x-1/2 -translate-y-1/2 md:block"><HeroNetwork /></div>
           </div>
           <div className="pointer-events-auto relative z-10 flex flex-wrap justify-center gap-3">
-            <Link href="/start-a-project" data-track="hero" className="rounded-full bg-signal px-8 py-3.5 font-bold text-ink shadow-[0_0_32px_rgb(45_212_240/0.7)] hover:bg-white">Start a project</Link>
+            <Link href="/start-a-project" data-track="hero" className="rounded-full bg-signal px-6 py-3 font-bold text-ink shadow-[0_0_32px_rgb(45_212_240/0.7)] hover:bg-white">Start a project</Link>
             <Link href="/#services" className="rounded-full border-2 border-white/60 bg-ink/70 px-8 py-3 font-semibold text-white backdrop-blur hover:bg-white/15">Explore our expertise</Link>
           </div>
         </div>
-        <ul className="relative z-10 mx-auto grid w-full max-w-7xl gap-4 px-5 pb-8 md:grid-cols-[1fr_1.4fr_1fr] md:items-end">
+        <ul className="relative z-10 mx-auto grid w-full max-w-7xl gap-2 px-5 pb-8 md:grid-cols-3">
           {heroCards.map((c) => (
             <li key={c.title}>
-              <Link href={c.href} className={`block rounded-2xl border border-white/20 bg-white/10 p-5 text-left backdrop-blur-md transition-colors hover:bg-white/20 ${c.tall ? "md:py-8" : ""}`}>
-                <span className="block font-display text-2xl text-white">{c.title}</span>
-                <span className="mt-2 block text-sm text-white/80">{c.text}</span>
+              <Link href={c.href} className={`block h-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-left backdrop-blur-sm transition-colors hover:bg-white/20`}>
+                <span className="block font-display text-lg text-white">{c.title}</span>
+                <span className="mt-1 block text-xs text-white/80">{c.text}</span>
               </Link>
             </li>
           ))}
@@ -67,10 +67,10 @@ export default async function Home() {
 
       <CapabilitiesStrip publishedSlugs={services.map((s) => s.slug)} />
 
-      <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
+      <section id="services" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-8">
         <h2 className="font-display text-3xl font-semibold">What we build</h2>
         <p className="mt-2 max-w-xl text-mist/70">One team, from first idea to maintained product. Pick one or combine them. <Link href="/services" className="text-signal underline underline-offset-2 hover:no-underline">See the full list</Link>.</p>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((s) => (
             <li key={s.slug}>
               <Link href={`/services/${s.slug}`} className="block h-full rounded-2xl border border-edge bg-navy/40 p-5 transition hover:border-signal">
@@ -84,7 +84,7 @@ export default async function Home() {
       </section>
 
       {show("explorer") && (
-      <section id="explorer" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
+      <section id="explorer" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-8">
         <h2 className="font-display text-3xl font-semibold">Start from your challenge</h2>
         <p className="mb-8 mt-2 max-w-xl text-mist/70">Choose what sounds closest and see where we would begin.</p>
         <SolutionsExplorer services={services} />
@@ -93,7 +93,7 @@ export default async function Home() {
       )}
 
       {show("industries") && (
-      <section id="industries" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
+      <section id="industries" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-8">
         <h2 className="font-display text-3xl font-semibold">Where technology helps most</h2>
         <p className="mt-2 max-w-xl text-mist/70">Common needs by sector. These describe opportunities, not past client work.</p>
         <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -108,7 +108,7 @@ export default async function Home() {
       )}
 
       {show("work") && projects.length > 0 && (
-        <section id="work" aria-labelledby="work-heading" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
+        <section id="work" aria-labelledby="work-heading" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 id="work-heading" className="font-display text-3xl font-semibold">Selected work</h2>
             <Link href="/work" className="text-sm text-signal underline underline-offset-2 hover:no-underline">All our work</Link>
@@ -128,7 +128,7 @@ export default async function Home() {
       )}
 
       {show("process") && (
-      <section id="process" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
+      <section id="process" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-8">
         <h2 className="font-display text-3xl font-semibold">How we work</h2>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map(([t, d], i) => (
@@ -139,7 +139,7 @@ export default async function Home() {
       )}
 
       {show("insights") && articles.length > 0 && (
-        <section id="insights" aria-labelledby="insights-heading" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
+        <section id="insights" aria-labelledby="insights-heading" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 id="insights-heading" className="font-display text-3xl font-semibold">Latest insights</h2>
             <Link href="/insights" className="text-sm text-signal underline underline-offset-2 hover:no-underline">All insights</Link>
@@ -159,7 +159,7 @@ export default async function Home() {
       )}
 
       {show("technology") && (
-      <section className="mx-auto max-w-6xl px-5 py-16">
+      <section className="mx-auto max-w-7xl px-5 py-8">
         <h2 className="font-display text-3xl font-semibold">Technology we work with</h2>
         <p className="mt-2 max-w-xl text-mist/70">Examples of our capabilities. Not every project uses every tool.</p>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -170,7 +170,7 @@ export default async function Home() {
       </section>
       )}
 
-      <section className="blueprint mx-auto my-12 max-w-6xl rounded-3xl border border-edge px-5 py-20 text-center">
+      <section className="blueprint mx-auto my-12 max-w-7xl rounded-3xl border border-edge px-5 py-20 text-center">
         <h2 className="font-display text-3xl font-semibold md:text-4xl">{copy.ctaTitle || "Have a challenge worth solving?"}</h2>
         <p className="mx-auto mt-3 max-w-xl text-mist/70">{copy.ctaText || "Let’s turn your ideas, operational challenges and ambitious plans into secure, scalable digital solutions."}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3"><Link href="/start-a-project" data-track="final-cta" className="rounded-full bg-signal px-7 py-3 font-medium text-ink hover:bg-white">Start a project</Link><ConsultLink className="rounded-full border border-edge px-7 py-3 hover:border-signal">Book a consultation</ConsultLink></div>

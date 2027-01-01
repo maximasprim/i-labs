@@ -24,7 +24,7 @@ export default async function Lab(
   const filtered = !!(params.category || params.stage || params.ownership);
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-16">
+    <section className="mx-auto max-w-7xl px-5 py-16">
       <h1 className="font-display text-4xl font-semibold">Innovation Lab</h1>
       <p className="mt-3 max-w-2xl text-mist/75">Products and prototypes in development. Every entry shows its stage and whether it is a PriMus product, a client solution, an experiment or a third-party integration.</p>
       <div className="mt-8">

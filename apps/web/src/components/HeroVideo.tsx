@@ -1,31 +1,33 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
 
 /** How fast the background plays: 1 is normal speed, 0.5 is half. */
 const SPEED = 0.5;
 
-/** Background video for the home hero. Until public/video/hero.mp4 exists, the animated backdrop behind it shows instead. */
+/** Background video for the home hero. The still picture (hero.jpg) is on screen with the section, and the video starts over
+ *  it as soon as enough has arrived, without waiting for the page's scripts. Visitors who asked for less motion are not sent
+ *  the video at all. Until the files exist, the animated backdrop behind them shows instead. */
 export function HeroVideo() {
+  preload("/video/hero.jpg", { as: "image", fetchPriority: "high" });
   const video = useRef<HTMLVideoElement>(null);
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const v = video.current;
     if (!v) return;
-    v.defaultPlaybackRate = SPEED; // survives the browser reloading the video
+    v.defaultPlaybackRate = SPEED;
     v.playbackRate = SPEED;
-    if (v.readyState >= 2) setReady(true); // it may have loaded before React attached
-    // Visitors who asked for less motion see a still frame.
-    if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) v.play()?.catch(() => {});
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) v.pause(); // for browsers that ignore the source rule
+    else v.play()?.catch(() => {});
   }, []);
 
   return (
     <>
       <div aria-hidden="true" className="hero-backdrop absolute inset-0" />
-      <video ref={video} aria-hidden="true" tabIndex={-1} muted loop playsInline preload="auto" poster="/video/hero.jpg"
-        onLoadedData={(e) => { e.currentTarget.playbackRate = SPEED; setReady(true); }}
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
-        <source src="/video/hero.mp4" type="video/mp4" />
+      <video ref={video} aria-hidden="true" tabIndex={-1} autoPlay muted loop playsInline preload="auto" poster="/video/hero.jpg"
+        onPlay={(e) => { e.currentTarget.playbackRate = SPEED; }}
+        className="absolute inset-0 h-full w-full object-cover">
+        <source src="/video/hero.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
       </video>
       <div aria-hidden="true" className="hero-scrim absolute inset-0" />
     </>

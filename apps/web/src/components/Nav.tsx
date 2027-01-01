@@ -36,7 +36,7 @@ export function Nav({ services = defaultServices, industries = defaultIndustries
   ];
   return (
     <NavShell>
-      <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
+      <nav aria-label="Main" className="mx-auto flex max-w-8xl items-center justify-between gap-4 px-2 py-2">
         <Wordmark />
         <div className="flex items-center gap-5">
           <DesktopNav menus={menus} />

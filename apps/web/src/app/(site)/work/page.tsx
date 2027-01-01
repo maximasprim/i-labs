@@ -26,7 +26,7 @@ export default async function Work(
   const filtered = !!(params.industry || params.type || params.tech);
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-16">
+    <section className="mx-auto max-w-7xl px-5 py-16">
       <h1 className="font-display text-4xl font-semibold">Our work</h1>
       <p className="mt-3 max-w-2xl text-mist/75">Each entry is labelled as a client project, an internal product or a demonstration, so you can see exactly what you are looking at.</p>
       <p className="mt-2 text-sm"><Link className="text-signal hover:underline" href="/innovation-lab">Explore the Innovation Lab</Link></p>
